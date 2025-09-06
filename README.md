@@ -84,7 +84,7 @@ O arquivo `dev.py` contém a implementação prática de um agente conversaciona
 ### 📁 Estrutura do Projeto
 
 ```
-Codebase-Fixer/
+workshop_univel_set_2025/
 ├── dev.py              # Implementação do agente conversacional
 ├── apresentacao.html   # Slides do workshop
 ├── requirements.txt    # Dependências do projeto
@@ -149,7 +149,7 @@ O `ChatAgent` implementa um agente conversacional completo com as seguintes cara
 
 ```bash
 # Clone o repositório (se aplicável)
-cd Codebase-Fixer
+cd workshop_univel_set_2025
 
 # Crie e ative o ambiente virtual
 python3.11 -m venv .venv
