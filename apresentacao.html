@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workshop: Transforme Programas em Agentes de Decisão Inteligentes com LLMs</title>
+    <style>
+        :root {
+            --primary-color: #4a90e2; /* Azul */
+            --secondary-color: #50e3c2; /* Verde Água */
+            --dark-color: #333;
+            --light-color: #f4f4f4;
+            --font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: var(--font-family);
+            background-color: var(--light-color);
+            color: var(--dark-color);
+            overflow: hidden;
+            height: 100%;
+        }
+
+        .presentation-container {
+            width: 100vw;
+            height: 100vh;
+            display: flex;
+            transition: transform 0.5s ease-in-out;
+        }
+
+        .slide {
+            min-width: 100vw;
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 40px;
+            box-sizing: border-box;
+            position: relative;
+        }
+
+        .slide-content {
+            max-width: 900px;
+            width: 100%;
+        }
+
+        /* Estilos dos Slides */
+        .title-slide {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: white;
+        }
+
+        .title-slide h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .title-slide h2 {
+            font-size: 1.5em;
+            font-weight: 300;
+        }
+
+        .module-slide {
+            background-color: white;
+        }
+
+        .module-slide h2 {
+            color: var(--primary-color);
+            font-size: 2.8em;
+            margin-bottom: 40px;
+            border-bottom: 3px solid var(--secondary-color);
+            padding-bottom: 10px;
+        }
+        
+        ul {
+            list-style: none;
+            padding: 0;
+            text-align: left;
+            display: inline-block;
+        }
+
+        li {
+            font-size: 1.4em;
+            margin-bottom: 20px;
+            line-height: 1.6;
+            padding-left: 1.5em;
+            position: relative;
+        }
+
+        li::before {
+            content: '✓';
+            position: absolute;
+            left: 0;
+            color: var(--secondary-color);
+            font-weight: bold;
+        }
+
+        strong {
+            color: var(--primary-color);
+        }
+
+        .code-block {
+            background-color: #2d2d2d;
+            color: #f1f1f1;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: left;
+            font-family: 'Courier New', Courier, monospace;
+            white-space: pre-wrap;
+            font-size: 0.9em;
+            margin-top: 20px;
+        }
+        
+        .code-block .comment { color: #8c8c8c; }
+        .code-block .key { color: #4a90e2; }
+        .code-block .string { color: #50e3c2; }
+        .code-block .keyword { color: #e5c07b; }
+        .code-block .class { color: #61afef; }
+        .code-block .function { color: #c678dd; }
+
+
+        .final-slide {
+            background: var(--dark-color);
+            color: white;
+        }
+
+        .final-slide a {
+            color: var(--secondary-color);
+            text-decoration: none;
+        }
+
+        /* Navegação */
+        .nav-btn {
+            position: fixed;
+            top: 50%;
+            transform: translateY(-50%);
+            background-color: rgba(0,0,0,0.3);
+            color: white;
+            border: none;
+            font-size: 2em;
+            padding: 10px 15px;
+            cursor: pointer;
+            z-index: 1000;
+            border-radius: 5px;
+            user-select: none;
+        }
+
+        #prevBtn {
+            left: 10px;
+        }
+
+        #nextBtn {
+            right: 10px;
+        }
+
+        .slide-counter {
+            position: fixed;
+            bottom: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background-color: rgba(0,0,0,0.5);
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 1em;
+            z-index: 1000;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="presentation-container" id="presentationContainer">
+
+        <!-- Slide 1: Título -->
+        <div class="slide title-slide">
+            <div class="slide-content">
+                <h1>Transforme Programas em Agentes de Decisão Inteligentes com LLMs</h1>
+                <h2>Uma introdução prática ao futuro da automação com LangChain e N8N.</h2>
+            </div>
+        </div>
+
+        <!-- Slide 2: Introdução -->
+        <div class="slide module-slide">
+            <div class="slide-content">
+                <h2>Módulo 1: Boas-vindas e Introdução</h2>
+                <ul>
+                    <li><strong>O que vamos aprender:</strong> A união poderosa entre IA (LLMs) e automação.</li>
+                    <li><strong>O que são agentes inteligentes:</strong> Softwares que interpretam, decidem e agem.</li>
+                    <li><strong>A pergunta chave:</strong> E se seus programas pudessem "pensar" e tomar decisões por você?</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 3: Desvendando LLMs -->
+        <div class="slide module-slide">
+            <div class="slide-content">
+                <h2>Módulo 2: Desvendando os LLMs</h2>
+                <ul>
+                    <li><strong>O que são?</strong> Um "super cérebro" treinado para entender e gerar texto.</li>
+                    <li><strong>Como "conversamos" com eles?</strong> Através de <strong>Prompts</strong> (instruções/perguntas).</li>
+                    <li><strong>O que eles podem fazer?</strong> Resumir, classificar, extrair informações e muito mais.</li>
+                    <li><strong>Atenção:</strong> LLMs são preditivos e podem "alucinar" (cometer erros).</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 4: A Arte do Prompt -->
+        <div class="slide module-slide">
+            <div class="slide-content">
+                <h2>Módulo 2: A Arte do Prompt</h2>
+                <ul>
+                    <li>"Lixo entra, lixo sai": A qualidade da instrução define a qualidade da resposta.</li>
+                    <li><strong>Clareza é tudo:</strong> Seja específico e direto. Evite ambiguidades.</li>
+                    <li><strong>Dê Contexto:</strong> Forneça informações de fundo para guiar o LLM.</li>
+                    <li><strong>Defina um Papel (Persona):</strong> "Aja como um especialista em marketing..."</li>
+                    <li><strong>Especifique o Formato:</strong> Peça a resposta em JSON, uma lista, uma tabela, etc.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Slide 5: Técnicas de Prompt -->
+        <div class="slide module-slide">
+            <div class="slide-content">
+                <h2>Módulo 2: Técnicas de Prompt</h2>
+                <ul>
+                    <li><strong>Zero-Shot:</strong> Fazer uma pergunta direta sem dar exemplos.</li>
+                    <li><strong>Few-Shot:</strong> Dar 1 ou 2 exemplos para o modelo aprender o padrão.</li>
+                    <li><strong>Chain-of-Thought:</strong> Pedir para o LLM "pensar passo a passo" antes de responder.</li>
+                    <li><strong>Exemplo (Few-Shot):</strong>
+                        <div class="code-block">
+                            <span class="comment">P: O que é H2O? R: Água.</span><br>
+                            <span class="comment">P: O que é NaCl? R: Sal.</span><br>
+                            <span class="comment">P: O que é CO2? R:</span>
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 6: Agentes com Código -->
+        <div class="slide module-slide">
+            <div class="slide-content">
+                <h2>Módulo 3: Agentes com Código</h2>
+                <ul>
+                    <li><strong>O que é um Agente?</strong> Um sistema que usa um LLM para raciocinar, planejar e agir.</li>
+                    <li><strong>Componentes Essenciais de um Agente:</strong>
+                        <ul>
+                            <li><strong>Cérebro (LLM):</strong> O modelo que "pensa". Ex: <code>ChatOpenAI</code>.</li>
+                            <li><strong>Personalidade (Prompt):</strong> As regras e o papel que o agente deve seguir.</li>
+                            <li><strong>Memória (Histórico):</strong> Para lembrar o contexto da conversa.</li>
+                            <li><strong>Ferramentas (Tools):</strong> Ações que o agente pode executar (buscar na web, etc).</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 7: Exemplo de Código - Parte 1 -->
+        <div class="slide module-slide">
+            <div class="slide-content">
+                <h2>Módulo 4: Nosso Primeiro Agente</h2>
+                <ul>
+                    <li>Vamos construir um agente conversacional simples com <strong>LangChain</strong>.</li>
+                    <li><strong>1. Definindo a Personalidade (Prompt) e o Cérebro (LLM):</strong></li>
+                </ul>
+                <div class="code-block">
+<span class="comment"># Definimos a personalidade do nosso amigo gremista</span>
+<span class="keyword">prompt</span> = <span class="class">ChatPromptTemplate</span>.<span class="function">from_template</span>(
+    <span class="string">"""### Função: Você é um amigo e é gremista.
+### Conversa:
+{messages}"""</span>
+)
+<span class="comment"># Escolhemos o cérebro que ele vai usar</span>
+<span class="keyword">llm</span> = <span class="class">ChatOpenAI</span>(<span class="string">model</span>=<span class="string">"gpt-4o"</span>)
+<span class="comment"># Juntamos os dois para criar o agente</span>
+<span class="keyword">agent</span> = <span class="keyword">prompt</span> | <span class="keyword">llm</span>
+                </div>
+            </div>
+        </div>
+        
+        <!-- NOVO Slide 8: Exemplo de Código - Parte 2 -->
+        <div class="slide module-slide">
+            <div class="slide-content">
+                <h2>Módulo 4: Dando Memória ao Agente</h2>
+                <ul>
+                    <li>Para uma conversa fluir, o agente precisa lembrar o que foi dito.</li>
+                    <li><strong>2. Gerenciando o Histórico da Conversa:</strong></li>
+                </ul>
+                <div class="code-block">
+<span class="comment"># Uma lista para guardar todas as mensagens</span>
+<span class="keyword">conversa</span> = []
+
+<span class="comment"># Função para adicionar novas mensagens na lista</span>
+<span class="keyword">def</span> <span class="function">add_message</span>(<span class="keyword">messages, new_message, message_type</span>):
+    <span class="keyword">if</span> message_type == <span class="string">"human"</span>:
+        messages.append(<span class="class">HumanMessage</span>(content=new_message))
+    <span class="keyword">elif</span> message_type == <span class="string">"ai"</span>:
+        messages.append(new_message)
+    <span class="keyword">return</span> messages
+
+<span class="comment"># Adicionamos a primeira mensagem do usuário</span>
+conversa = add_message(conversa, <span class="string">"E aí, tudo bem?"</span>, <span class="string">"human"</span>)
+                </div>
+            </div>
+        </div>
+
+        <!-- NOVO Slide 9: Exemplo de Código - Parte 3 -->
+        <div class="slide module-slide">
+            <div class="slide-content">
+                <h2>Módulo 4: O Loop de Conversa</h2>
+                <ul>
+                    <li>Criamos uma função que executa o agente e salva a resposta.</li>
+                    <li><strong>3. Criando a Lógica de Execução:</strong></li>
+                </ul>
+                <div class="code-block">
+<span class="comment"># Função que executa o agente e atualiza a conversa</span>
+<span class="keyword">def</span> <span class="function">run_agent</span>(<span class="keyword">conversa</span>):
+    <span class="comment"># 1. Envia a conversa atual para o agente</span>
+    response = agent.invoke(conversa)
+    <span class="comment"># 2. Adiciona a resposta do agente na memória</span>
+    conversa = add_message(conversa, response, <span class="string">"ai"</span>)
+    <span class="keyword">return</span> conversa
+
+<span class="comment"># Executamos o agente pela primeira vez</span>
+conversa = run_agent(conversa)
+                </div>
+            </div>
+        </div>
+
+        <!-- NOVO Slide 10: Exemplo de Código - Parte 4 -->
+        <div class="slide module-slide">
+            <div class="slide-content">
+                <h2>Módulo 4: Conversando com o Agente</h2>
+                <ul>
+                    <li>Agora podemos interagir continuamente com nosso agente.</li>
+                    <li><strong>4. Simulando a Interação:</strong></li>
+                </ul>
+                <div class="code-block">
+<span class="comment"># O usuário envia uma nova mensagem</span>
+conversa = add_message(conversa, <span class="string">"está animado para o próximo jogo do Grêmio"</span>, <span class="string">"human"</span>)
+
+<span class="comment"># O agente responde, lembrando do contexto anterior</span>
+conversa = run_agent(conversa)
+
+<span class="comment"># Visualizando o histórico final</span>
+<span class="keyword">for</span> message <span class="keyword">in</span> conversa:
+    print(f<span class="string">"[{message.type}]: {message.content}"</span>)
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Introdução ao N8N -->
+        <div class="slide module-slide">
+            <div class="slide-content">
+                <h2>Módulo 5: N8N - Automação Low-Code</h2>
+                <ul>
+                    <li><strong>O que é?</strong> Um "Lego digital" para conectar apps e automatizar tarefas sem (ou com pouco) código.</li>
+                    <li><strong>Visual e Intuitivo:</strong> Você arrasta e conecta blocos para criar processos.</li>
+                    <li><strong>Anatomia de um Workflow:</strong>
+                        <ul>
+                            <li><strong>Triggers (Gatilhos):</strong> O que inicia o fluxo.</li>
+                            <li><strong>Nodes (Nós):</strong> Os blocos de ação.</li>
+                            <li><strong>Connections (Conexões):</strong> O caminho dos dados.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Slide 12: A Sinergia -->
+        <div class="slide module-slide">
+            <div class="slide-content">
+                <h2>Módulo 6: A Sinergia Perfeita</h2>
+                <ul>
+                    <li><strong>N8N (O Orquestrador):</strong> Busca os dados (ex: um novo e-mail).</li>
+                    <li><strong>LLM (O Cérebro):</strong> Analisa o dado e decide (ex: "Este e-mail é urgente?").</li>
+                    <li><strong>N8N (O Executor):</strong> Executa a ação (ex: envia uma notificação no Slack).</li>
+                    <li><strong>Resultado:</strong> De um programa reativo para um agente proativo e inteligente.</li>
+                </ul>
+            </div>
+        </div>
+        
+        <!-- Slide 13: Demonstração Prática N8N -->
+        <div class="slide module-slide">
+            <div class="slide-content">
+                <h2>Módulo 7: Mão na Massa com N8N!</h2>
+                <ul>
+                    <li><strong>Projeto:</strong> Analisador Inteligente de Comentários de Clientes.</li>
+                    <li><strong>Fluxo:</strong> Planilha Google ➔ N8N ➔ LLM (Análise) ➔ N8N ➔ Planilha Google (Atualizada).</li>
+                    <li><strong>Prompt para o LLM no N8N:</strong>
+                        <div class="code-block">
+                          <span class="comment">// Instrução para o LLM</span><br>
+                          { <br>
+                          &nbsp;&nbsp;"<span class="key">tarefa</span>": "<span class="string">Analisar o feedback do cliente</span>",<br>
+                          &nbsp;&nbsp;"<span class="key">feedback</span>": "<span class="string">{{$json.comentario}}</span>",<br>
+                          &nbsp;&nbsp;"<span class="key">retornar_json</span>": {<br>
+                          &nbsp;&nbsp;&nbsp;&nbsp;"<span class="key">resumo</span>": "<span class="string">...</span>",<br>
+                          &nbsp;&nbsp;&nbsp;&nbsp;"<span class="key">sentimento</span>": "<span class="string">Positivo | Negativo | Neutro</span>",<br>
+                          &nbsp;&nbsp;&nbsp;&nbsp;"<span class="key">topico</span>": "<span class="string">Preço | Atendimento | Produto</span>"<br>
+                          &nbsp;&nbsp;}<br>
+                          }
+                        </div>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 14: Encerramento -->
+        <div class="slide final-slide">
+            <div class="slide-content">
+                <h2>Obrigado!</h2>
+                <h3>Recapitulamos: LLMs pensam, N8N/Código automatizam, e juntos eles criam agentes incríveis.</h3>
+                <p style="font-size: 1.4em; margin-top: 40px;">
+                    <strong>Próximos Passos e Perguntas?</strong><br><br>
+                    <a href="https://python.langchain.com/" target="_blank">Documentação do LangChain</a><br>
+                    <a href="https://n8n.io/" target="_blank">Documentação do N8N</a>
+                </p>
+            </div>
+        </div>
+
+    </div>
+
+    <button id="prevBtn" class="nav-btn">❮</button>
+    <button id="nextBtn" class="nav-btn">❯</button>
+    <div class="slide-counter" id="slideCounter">1 / 14</div>
+
+    <script>
+        const presentationContainer = document.getElementById('presentationContainer');
+        const slides = document.querySelectorAll('.slide');
+        const prevBtn = document.getElementById('prevBtn');
+        const nextBtn = document.getElementById('nextBtn');
+        const slideCounter = document.getElementById('slideCounter');
+
+        let currentSlide = 0;
+        const totalSlides = slides.length;
+
+        function updatePresentation() {
+            presentationContainer.style.transform = `translateX(-${currentSlide * 100}vw)`;
+            slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+            
+            // Ocultar botões no início/fim
+            prevBtn.style.display = currentSlide === 0 ? 'none' : 'block';
+            nextBtn.style.display = currentSlide === totalSlides - 1 ? 'none' : 'block';
+        }
+
+        function showNextSlide() {
+            if (currentSlide < totalSlides - 1) {
+                currentSlide++;
+                updatePresentation();
+            }
+        }
+
+        function showPrevSlide() {
+            if (currentSlide > 0) {
+                currentSlide--;
+                updatePresentation();
+            }
+        }
+
+        nextBtn.addEventListener('click', showNextSlide);
+        prevBtn.addEventListener('click', showPrevSlide);
+        
+        // Navegação pelo teclado
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') {
+                showNextSlide();
+            } else if (e.key === 'ArrowLeft') {
+                showPrevSlide();
+            }
+        });
+
+        // Inicializar
+        updatePresentation();
+    </script>
+</body>
+</html>
+
